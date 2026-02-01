@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <title>Speak Then Listen: Enhancing Controllable LM-based TTS via Instruction Reconstruction</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+</head>
+<body>
+  <section class="main-content">
+    <h1 style="text-align: center;">
+      Speak Then Listen: Enhancing Controllable LM-based TTS via Instruction Reconstruction
+    </h1>
+
+    <h2 id="abstract">1. Abstract</h2>
+    <p>
+      Language model (LM)-based text-to-speech (TTS) systems represent speech as sequences of discrete tokens and train a language model to autoregressively predict these tokens from natural-language instructions, which are subsequently decoded into waveforms. However, achieving fine-grained style control in TTS remains challenging due to the intrinsic complexity of speech style and the lack of effective supervision for aligning generated speech with input instructions. In this work, we propose a dual training strategy: first, the model generates speech conditioned on natural-language instructions; then, it reconstructs the original instructions from the generated speech, thereby encouraging the model to encode instruction information within the synthesized speech representation. Experimental results demonstrate that the proposed dual training strategy enhances prompt-to-speech consistency and improves the naturalness of synthesized speech.
+    </p>
+    <center>
+      <img src="./method.png" width="80%" alt="Proposed method">
+    </center>
+
+    <h2 id="demos">2.Some synthesized speech samples</h2>
+
+
+    <p>1.Instruction: In a natural manner, a normal-pitched and high-volume youth girl never mentions hard difficulty but simply states: "The Thoracic finds it hard to maintain a grudge because he gets over it just as he gets over everything else."
+    </p>
+    <table>
+      <tr>
+        <th>ground truth</th>
+        <td><audio controls preload="none" src="sample/gt_1.wav"></audio></td>
+        <th>baseline</th>
+        <td><audio controls preload="none" src="sample/baseline_1.wav"></audio></td> 
+        <th>proposed method</th>
+        <td><audio controls preload="none" src="sample/prop_1.wav"></audio></td>
+      </tr>
+    </table>
+    <br>
+    <p>2. Instruction: Speaking at a fast pace in a low pitch and moderate volume, a natural youth male says, "You would be surer of it, my dear," returned Bob, "if you saw and spoke to him." He exclaims this sentiment in an excited tone.
+    </p>
+    <table>
+      <tr>
+        <th>ground truth</th>
+        <td><audio controls preload="none" src="sample/gt_2.wav"></audio></td>
+        <th>baseline</th>
+        <td><audio controls preload="none" src="sample/baseline_2.wav"></audio></td>
+        <th>proposed method</th>
+        <td><audio controls preload="none" src="sample/prop_2.wav"></audio></td>
+      </tr>
+    </table>
+    <br>
+    <p>3. Instruction: "Oh, these odious gigs!" said Isabella, looking up, "how I detest them!" But this detestation, though so just, was of short duration, for she looked again, and exclaimed, "Delightful!" said a high-pitched and loud youth with a normal speaking speed, expressing her natural emotions.
+    </p>
+    <table>
+      <tr>
+        <th>ground truth</th>
+        <td><audio controls preload="none" src="sample/gt_3.wav"></audio></td>
+        <th>baseline</th>
+        <td><audio controls preload="none" src="sample/baseline_3.wav"></audio></td>
+        <th>proposed method</th>
+        <td><audio controls preload="none" src="sample/prop_3.wav"></audio></td>
+      </tr>
+    </table>
+    <br>
+    <p>4. Instruction: With a natural tone, a normal-pitched youth says slowly, "Then, sir, you assume they'll board the ship?" This conversation, centered around assumptions, unfolds at a normal volume and a moderate pace.</p>
+    <table>
+      <tr>
+        <th>ground truth</th>
+        <td><audio controls preload="none" src="sample/gt_4.wav"></audio></td>
+        <th>baseline</th>
+        <td><audio controls preload="none" src="sample/baseline_4.wav"></audio></td>
+        <th>proposed method</th>
+        <td><audio controls preload="none" src="sample/prop_4.wav"></audio></td>
+      </tr>
+    </table>
+
+    <p>5. Instruction: Speaking slowly, a young male with a normal pitch and normal volume maintains a natural tone as he states: "No! the proper thing was to face it out--alone for myself--wait for another chance--find out . . ." The calm and rhythmic delivery suggests focused thinking.
+    </p>
+    <table>
+      <tr>  
+        <th>ground truth</th>
+        <td><audio controls preload="none" src="sample/gt_5.wav"></audio></td>
+        <th>baseline</th>
+        <td><audio controls preload="none" src="sample/baseline_5.wav"></audio></td>
+        <th>proposed method</th>
+        <td><audio controls preload="none" src="sample/prop_5.wav"></audio></td>
+      </tr>
+    </table>
+    <br>
+    <p>6. Instruction: Delivering a happy news and political message, a happy adult male speaks quickly and enthusiastically, expressing:"THEY HAVE SUCH MONOPSONY POWER <PERIOD> THEY COULD SET PRICES <PERIOD> AND I THINK THAT WAS TRUE <PERIOD> AND WAL-MART'S STILL ON THE LIST <PERIOD>"</p>
+    <table>
+      <tr>
+        <th>ground truth</th>
+        <td><audio controls preload="none" src="sample/gt_6.wav"></audio></td>
+        <th>baseline</th>
+        <td><audio controls preload="none" src="sample/baseline_6.wav"></audio></td>
+        <th>proposed method</th>
+        <td><audio controls preload="none" src="sample/prop_6.wav"></audio></td>
+      </tr>
+    </table>
+    <br>
+    <p>7. Instruction: In a Howto and Style setting, a sad youth with normal pitch and normal volume speaks slowly, suggesting, "OR YOU CAN DO A WIDE REGULAR ZIGZAG <PERIOD>"
+
+    </p>
+    <table>
+      <tr>
+        <th>ground truth</th>
+        <td><audio controls preload="none" src="sample/gt_7.wav"></audio></td>
+        <th>baseline</th>
+        <td><audio controls preload="none" src="sample/baseline_7.wav"></audio></td>
+        <th>proposed method</th>
+        <td><audio controls preload="none" src="sample/prop_7.wav"></audio></td>
+      </tr>
+    </table>
+    <br>
+    <p>8. Instruction: Speaking naturally in an audiobook, a young female with a normal pitch and volume speaks at a normal speed, allowing a hint of gentle emotion to show through. "BUT <COMMA> MEG <COMMA> WE MUSTN'T GIVE UP TWOULD KILL HER TO KNOW NOW <PERIOD>"
+    </p>
+    <table>
+      <tr>
+        <th>ground truth</th>
+        <td><audio controls preload="none" src="sample/gt_8.wav"></audio></td>
+        <th>baseline</th>
+        <td><audio controls preload="none" src="sample/baseline_8.wav"></audio></td>
+        <th>proposed method</th>
+        <td><audio controls preload="none" src="sample/prop_8.wav"></audio></td>
+      </tr>
+    </table>
+
+    <p>9. Instruction: In the realm of news and politics, an angry adult male with low pitch and volume expresses his frustration: "ALL GO IS THE ONE LITTLE TRIANGLE THAT HE'S HOLDING UP <PERIOD>"
+    </p>
+    <table>
+      <tr>
+        <th>ground truth</th>
+        <td><audio controls preload="none" src="sample/gt_9.wav"></audio></td>
+        <th>baseline</th>
+        <td><audio controls preload="none" src="sample/baseline_9.wav"></audio></td>
+        <th>proposed method</th>
+        <td><audio controls preload="none" src="sample/prop_9.wav"></audio></td>
+      </tr>
+    </table>
+    <br>
+    <p>10. Instruction: Sounding angry and high-pitched, a fast-talking youth female exclaimed: "NO ONE ELSE IS COMING THEY'VE ALL BEEN INFECTED <PERIOD> GET US OUT OF HERE <EXCLAMATIONPOINT> YES <EXCLAMATIONPOINT>" This statement adds drama to an Entertainment context.
+    </p>
+    <table>
+      <tr>
+        <th>ground truth</th>
+        <td><audio controls preload="none" src="sample/gt_10.wav"></audio></td>
+        <th>baseline</th>
+        <td><audio controls preload="none" src="sample/baseline_10.wav"></audio></td>
+        <th>proposed method</th>
+        <td><audio controls preload="none" src="sample/prop_10.wav"></audio></td>
+      </tr>
+    </table>
+    
+  </section>
+</body>
+</html>
